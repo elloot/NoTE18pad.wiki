@@ -1,0 +1,22 @@
+# Post mortem NoTE(18)pad
+## Inledning
+Målet med det här projektet var att skapa en Notepad-klon i Java. Arbetssättet bestod i att skissa upp en idé över hur GUI skulle se ut och sen fundera över vilka funktioner som borde finnas med. Jag tog mycket inspiration av Notepad här och hade tänkt lägga till saker som ordräknare, find and replace cut/copy/paste etc. När jag hade planerat vilka funktioner jag ville ha med började skapa ett GUI i **IntelliJ IDEA** med deras GUI designer. När jag skapat GUI:t lade jag till menyer och knappar som jag sedan lade till funktioner på.
+## Bakgrund
+* För att bygga GUI:t använde jag som sagt **IntelliJ IDEA**s GUI designer för att det är ett enkelt verktyg som visar hur ditt GUI ser ut medan du bygger det. När jag gjort detta lade jag till en enkel meny-bar längst uppe på fönstret för mitt program. I dinna lade jag till en meny och några knapper med `Java swing`-paketet. Till dessa knappar skapade jag `ActionListener`s som lyssnade efter klick på menyknapparna och gjorde saker baserat på detta. Klickade användaren på knappen _Save_ initierades en `JFileChooser` som lät användaren bestämma var dess fil skulle sparas via ett grafiskt gränssnitt. Efter det sparades innehållet i användarens textruta i en sträng som sedan skrevs till filen användaren valt med en `PrintWriter` som inkapslade en `BufferedWriter` som i sin tur inkapslade en `FileWriter`. `BufferedWriter` lät programmet skriva stora bitar data på en gång vilket effektiviserade `FileWriter`. När programmet skrivit texten till filen kördes metoden `flush` och sedan `close` i `FileWriter` för att säkerställa att all text skrivits till filen och att skrivar-metoderna inte upptog datorns resurser i onödan.
+
+    Valde användaren _Open_ från menyn hanterade återigen en `ActionListener` detta och en `JFileChooser` initierades för att låta användaren välja vilken fil den ville öppna. När användaren valt fil initierades en `BufferedReader` som inkapslade en `FileReader`. Sedan använde jag mig av en `LineNumberReader` för att låta programmet läsa in hur många rader den valde filen innehöll för att sedan kunna iterera över dessa rader och skriva dem till en sträng. Jag använde mig av en `StringBuilder` för att smidigt kunna bygga strängen som innehöll datat i filen och lästa in denna data med `BufferedReader`:n. Om `for`-loppen inte var på sista raden i filen lades även en ny rad till i strängen som sparade datat eftersom jag använde metoden `readLine` för att läsa in datat. Detta innebar att varje gång `BufferedReader` läste in något borde även en ny rad komma efter det den läst in, vilken jag behövde lägga till manuellt med min `StringBuilder`. När datat väl lästs in till strängen presenterades detta för användaren i textpanelen.
+
+    Jag använde mig även av metoden `setLookAndFeel` i `UIManager` för att få programmets GUI att ha samma stil som användarens operativsystems stil.
+
+    Dessutom använde jag mig av en `constructor` för att skapa fönstret för min Notepad-klon. Jag gjorde detta för att kunna komma åt icke-statiska variabler från den statiska metoden `main` där programmet körs ifrån.
+
+* Mitt planeringsarbete bestod i att skissa ett GUI för min Notepad-klon och sedan gå igenom Notepad för att välja ut intressanta funktioner att ha med i min version av programmet. När detta var gjort skapade jag ett **Trello**-bräde för de olika momenten i mitt projekt.
+* Min planerings delar innefattar men är inte begränsad till: _Make GUI_ (alltså rita ett GUI i **IntelliJ IDEA UI Designer**), _Open text from file_ (implementera ett sätt att visa text från en fil i programmet), _Save text to file_ (implementera ett sätt att kunna spara texten skriven i programmet till en fil).
+## Positiva erfarenheter
+Något som gått bra i mitt projekt var att implementera fil-läsnings-funktionen eftersom jag gjorde detta efter att ha implementerat text-sparnings-funktionen. Efter att ha gått igenom stegen som krävdes för att skapa spar-funktionen blev det mycket lätt att förstå hur fil-läsningen borde fungera då de båda är väldigt lika i sitt genomförande. Det gick även bra att leta efter resurser på internet eftersom
+## Negativa erfarenheter
+Här beskriver du det som du anser har gått mindre bra med ditt projekt och analyserar hur du kan undvika detta i framtida projekt.
+## Sammanfattning
+* Här redovisar du dina slutsatser, erfarenheter och lärdomar. 
+* Reflektera över din produkt och dess/dina utvecklingsmöjligheter.
+* Vad kan vidareutvecklas och finns det utrymme att bygga vidare på projektet.
